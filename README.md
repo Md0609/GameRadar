@@ -22,7 +22,21 @@ Capturas de la app en el emulador con el estado obtenido de WorkManager. Se usó
 
 Con la wifi apagada el trabajo quedó en cola. Al encenderla pasó a ejecución y Logcat registró «Sincronizados 419 juegos» bajo GameRadarSync. Al desconectar el cargador también quedó en cola y al reconectarlo terminó automáticamente. KEEP evita peticiones duplicadas mientras hay una pendiente. La sincronización descarga y cuenta los juegos, sin almacenarlos.
 
-Quedan pendientes las capturas específicas de Android Studio. Para reproducirlas, abrir App Inspection → Background Task Inspector y elegir com.pmdm.gameradar. Pulsar Sincronizar ahora sin wifi y con cargador. Seleccionar SincronizacionWorker y capturar ENQUEUED junto a las restricciones. Activar la wifi y capturar RUNNING y SUCCEEDED. Para observar RUNNING durante más tiempo se puede añadir temporalmente `kotlinx.coroutines.delay(8_000)` al inicio de doWork.
+### Background Task Inspector
+
+Las tres capturas de Android Studio muestran la misma solicitud de `SincronizacionWorker`, con UUID `7d861186-80fb-4c87-9ce2-03ad07955359`. Para poder observar la ejecución, la compilación de auditoría incorporó una espera de 30 segundos. El código de la entrega no incluye esa espera.
+
+**1. ENQUEUED** · Con el cargador conectado y la wifi apagada, el trabajo espera una red no medida. En Task Details se ven ambas restricciones.
+
+![Trabajo en cola y restricciones](docs/inspector-enqueued.jpg)
+
+**2. RUNNING** · Al activar la wifi, el sistema inició el trabajo sin volver a pulsar el botón.
+
+![Sincronización en ejecución](docs/inspector-running.jpg)
+
+**3. SUCCEEDED** · La descarga terminó sin reintentos. Logcat registró `GameRadarSync: Sincronizados 419 juegos`.
+
+![Sincronización completada](docs/inspector-succeeded.jpg)
 
 ## Preguntas de comprensión
 
